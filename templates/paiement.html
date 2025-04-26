@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+    {%load static%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- MDBootstrap CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.css" rel="stylesheet">
+
+    <style>
+        .gradient-custom {
+           box-shadow: 1px 8px 8px rgb(0,0,0,0.1);
+           
+          }
+    </style>
+
+</head>
+<body>
+
+    
+    
+    <section class="gradient-custom">
+        <div class="container my-5 py-5">
+          <div class="row d-flex justify-content-center py-5">
+            <div class="col-md-7 col-lg-5 col-xl-4">
+              <div class="card" style="border-radius: 15px;">
+                <div class="card-body p-4">
+                  <form>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <div data-mdb-input-init class="form-outline">
+                        <input type="text" id="typeText" class="form-control form-control-lg" siez="17"
+                          placeholder="1234 5678 9012 3457" minlength="19" maxlength="19" />
+                        <label class="form-label" for="typeText">Numero de carte</label>
+                      </div>
+                      <img src="https://img.icons8.com/color/48/000000/visa.png" alt="visa" width="64px" />
+                    </div>
+      
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <input type="text" id="typeName" class="form-control form-control-lg" siez="17"
+                          placeholder="Nom sur la carte" />
+                        <label class="form-label" for="typeName">Nom sur la Carte</label>
+                      </div>
+                    </div>
+      
+                    <div class="d-flex justify-content-between align-items-center pb-2">
+                      <div data-mdb-input-init class="form-outline">
+                        <input type="text" id="typeExp" class="form-control form-control-lg" placeholder="MM/YYYY"
+                          size="7" id="exp" minlength="7" maxlength="7" />
+                        <label class="form-label" for="typeExp">Date d'expiration</label>
+                      </div>
+                      <div data-mdb-input-init class="form-outline">
+                        <input type="password" id="typeText2" class="form-control form-control-lg"
+                          placeholder="&#9679;&#9679;&#9679;" size="1" minlength="3" maxlength="3" />
+                        <label class="form-label" for="typeText2">Cvv</label>
+                      </div>
+                      <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-info btn-lg btn-rounded">
+                        <i class="fas fa-arrow-right">Payer</i>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MDBootstrap JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/6.4.2/mdb.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Initialise tous les inputs MDB
+      mdb.Input.init();
+    });
+  </script>
+  
+
+
+</body>
+</html>

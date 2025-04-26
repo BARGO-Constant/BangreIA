@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexIA - Intelligence Artificielle</title>
+    
+    <!-- pour les icones --> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Base styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        
+
+        .btn {
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.25rem;
+            transition: 0.5s ease-in-out;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background-color: rgb(53, 157, 163);
+            border: 1px solid rgb(53, 157, 163);
+        }
+        
+        button {
+            margin: 30px;
+        }
+        
+        img#img {
+            border-radius: 50px;
+            width: 50px;
+            height: 50px;
+            left:0;
+            position:fixed;
+            top:0;
+        }
+        
+        li {
+            color: white;
+            padding: 10px;
+            background-color: #007BFF;
+            border-radius: 5px;
+        }
+        
+        li:hover {
+            padding: 11px;
+            background-color: #1977db;
+        }
+        
+        ul {
+            display: flex;
+            gap: 50px;
+            padding-left: 0;
+            margin-bottom: 0;
+            list-style: none;
+        }
+        
+        .icons {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            flex-wrap: wrap;
+            padding: 20px 0;
+            
+        }
+        
+        .icons a {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-radius:50%;
+        }
+        
+        .navbar {
+            padding: 10px 20px;
+            flex-direction: row;
+            
+        }
+        
+        .text-center {
+            background-color: #0D6EFD;
+            padding: 20px 0;
+            color: white;
+        }
+        
+        .div-msg {
+            position: absolute;
+            right: 0;
+            top: 0%;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: auto;
+            overflow: hidden;
+        }
+        
+        video {
+            z-index: -1;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+            
+            border-radius: 10px;
+        }
+        
+        .overlay h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .overlay p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+       
+        
+        /* Responsive styles */
+        @media (max-width: 992px) {
+            .navbar-nav {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .overlay h1 {
+                font-size: 2rem;
+            }
+            
+            .overlay p {
+                font-size: 0.9rem;
+            }
+            
+            .icons {
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-nav {
+                gap: 10px;
+            }
+
+            img#img {
+                
+                width: 35px;
+                height: 35px;
+                
+            }
+            
+            li {
+                padding: 8px;
+            }
+            
+            .overlay {
+                padding: 15px;
+                top: 50%;
+            }
+            
+            .overlay h1 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+            
+            .overlay p {
+                font-size: 0.8rem;
+                line-height: 1.4;
+            }
+            
+            .btn {
+                font-size: 1rem;
+            }
+            
+            .icons a {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+            
+            li {
+                padding: 6px;
+                font-size: 0.9rem;
+            }
+            
+            img#img {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .overlay {
+                padding: 10px;
+                overflow-y: auto;
+                max-height: 80%;
+            }
+            
+            .overlay h1 {
+                font-size: 1.2rem;
+            }
+            
+            .overlay p {
+                font-size: 0.7rem;
+                line-height: 1.3;
+            }
+            
+            .btn {
+                font-size: 0.9rem;
+                padding: 8px 16px;
+            }
+            
+            .icons {
+                gap: 20px;
+            }
+            
+            .icons a {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+        <img src="{% static 'images/NEXIIA.png' %}" alt="NexIA Logo" id="img">
+        <div class="container-fluid d-flex justify-content-center">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link text-white" href="{% url 'connexion' %}">Connexion</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="{% url 'inscription' %}">Inscription</a></li>
+                {% comment %} <li class="nav-item"><a class="nav-link text-white" href="#">A propos</a></li> {% endcomment %}
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="video-container">
+        <video autoplay muted loop>
+            <source src="{% static 'invideo-ai-720 Boostez votre productivité avec NexIA! 2025-04-23.mp4' %}" type="video/mp4">
+            Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div class="overlay">
+            <h1>Découvrez <strong>NexIA</strong></h1>
+            <p>
+                L'intelligence artificielle moderne .
+                <br><br>
+                Grâce à des algorithmes avancés et une compréhension approfondie du langage,
+                <strong>NexIA</strong> vous accompagne dans toutes vos tâches : generation de texte, réponses aux questions, traduction et bien plus encore.
+                <br><br>
+                Que vous soyez un professionnel cherchant à optimiser votre productivité 
+                ou un passionné de technologie curieux d'explorer de nouvelles possibilités,
+                <strong>NexIA</strong> est là pour vous simplifier la vie.
+                <br><br>
+                🚀 Innovation. Performance. Accessibilité.
+                <br>
+                🌍 Une IA sans frontières, au service de tous.
+                <br><br>
+                <b>Rejoignez l'avenir avec NexIA !</b>
+            </p>
+            <a href="{% url 'inscription' %}" class="btn btn-primary">Commencer maintenant</a>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <p class="p"><strong>Suivez nous sur les réseaux sociaux</strong></p>
+        <div class="icons">
+            <a href="https://web.facebook.com/profile.php?id=61575544289741" class="btn btn-secondary" target="_blank">
+                <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/+22665868948" class="btn btn-success" target="_blank">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </a>
+            <a href="http://www.youtube.com/@NexIA226" class="btn btn-danger" target="_blank">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

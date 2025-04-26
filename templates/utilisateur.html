@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .info{
+            box-shadow: 1px 8px 8px rgb(0,0,0,0.2);
+            height: 330px;
+            border-radius:15px;
+            
+        }
+
+        p{
+            margin: 50px;
+            font-size: 20px;
+        }
+
+        a{
+            background-color: #6b6ce9;
+            border-radius: 10px;
+            padding: 7px;
+            text-decoration: none;
+            font-size: 20px;
+            margin-left: 50px;
+            color: white;
+           
+        }
+    </style>
+</head>
+<body>
+
+    <div class="info">
+    <p><b> Nom d'utlisateur:</b> {{user.username}}</p>
+    <p><b>Adresse email: </b>{{user.email}}</p>
+    <p><b>Mot de passe: </b></p>
+
+
+   <a href="{% url 'modifierinfo' %}">Modifier</a>
+    <a href="{% url 'acceuil' %}" >Retour</a>
+
+</div>
+
+<script>
+    window.addEventListener("popstate", function (event) {
+        window.location.href = "ton_fichier.html"; // Remplace par l'URL de ta page
+    });
+</script>
+
+</body>
+</html>

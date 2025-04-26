@@ -1,0 +1,11 @@
+{% autoescape off %}
+Bonjour {{nom}},
+Bienvenue sur NexIA ,nous sommes heureux de vous acceuillir parmi nous,
+
+Confirmer votre adresse email en cliquant sur le lien suivant
+
+lien:https//{{domain}}{% url 'activate' uidb64=uid token=token %}
+
+,Equipe de NexIA
+{% endautoescape %}
+

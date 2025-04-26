@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .formulaire{
+        
+            box-shadow: 1px 8px 8px rgb(0,0,0,0.2);
+            height:500px;
+            
+              }
+
+        label,input,button{
+            margin-top: 15px;
+            width:50%;
+            height: 8%;
+            border-radius: 5px;
+           
+            
+             
+        }
+
+        input{
+            border: 1px solid black;
+        }
+
+
+        a{
+            text-decoration: none;
+            
+            
+        }
+
+        button{
+            background-color: #6b6ce9;
+            color: white;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <form action="" method="post">
+        {%csrf_token%}
+
+        <center>
+
+           <h1>Modifier le profil</h1>
+           
+          
+           {%for message in messages%}
+
+           {% if message.tags == 'success' %}
+           <h3 style="color:green">{{ message }}</h3 >
+       
+           {%else%}
+           <h3 style="color:red">{{ message }}</h3 >
+       
+           {%endif%}
+       
+           {%endfor%}
+
+
+    <div class="formulaire">
+     
+<label for="username">Nom d'utilisateur</label> <br>
+<input type="text" name="username" required><br>
+
+<label for="email"></label>Adresse email <br>
+<input type="text" name="email" required><br>
+
+<label for="password">Ancien mot de passe </label><br>
+<input type="text" name="old_password" id="" required><br>
+
+
+<label for="password">Nouveau mot de passe </label><br>
+<input type="text" name="password" id="" required><br>
+
+<label for="password">Confirmer le nouveau mot de passe</label><br>
+<input type="text" name="password2" id="" required><br>
+
+<button type="submit">Enregistrer</button> <br>
+
+<a href="{%url 'info'%}" style="color: red;"><button type="button">Retour</button> </a> 
+
+    </div>
+</center>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+    {%load static%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!-- pour les icones --> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Contactez nous</title>
+
+    {% comment %} <style>
+    
+
+    p{
+        
+        color: black;
+        
+    }
+
+    input{
+        width: 55%;
+        padding: 20px 8px;
+        border: 1px solid #cabcbc;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Ombre légère */
+
+
+    }
+
+    input:focus,textarea:focus{
+        border: 3px solid green;
+        outline: none;
+    }
+
+    textarea{
+        border: 1px solid #cabcbc;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Ombre légère */
+    }
+
+   
+    button{
+            background-color: #6b6ce9;
+            border-radius: 5px;
+            padding: 7px;
+            text-decoration: none;
+            font-size: 20px;
+            margin-left: 50px;
+            margin-top: 10px;
+            color:white;
+            border: 1px solid #6b6ce9 ;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            
+    }
+
+    button:hover{
+        background-color: #6c6cbb;
+    }
+
+    .a1{
+        text-decoration: none;
+        color:white;
+    }
+
+    input,textarea{
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+    img{
+        border-radius: 50px;
+    }
+
+    .icons{
+        display: flex;
+        justify-content: center;
+        gap:100px;
+        font-size: 40px;
+        
+       }
+    
+       .icons:hover{
+        transition: color 0.3s ease-in-out;
+    
+       }
+
+       .text-center{
+        /*background-color: darkcyan;*/
+        background-color: #0D6EFD;
+       }
+    
+       
+    
+      
+    
+       .icons a{
+        font-size: 20px;
+        width: 5%;
+       }
+
+
+
+    </style> {% endcomment %}
+
+
+    <style>
+        p{
+            color: black;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 20px 8px;
+            border: 1px solid #cabcbc;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        input:focus, textarea:focus {
+            border: 3px solid green;
+            outline: none;
+        }
+
+        button {
+            background-color: #6b6ce9;
+            border-radius: 5px;
+            padding: 10px;
+            font-size: 18px;
+            color: white;
+            border: 1px solid #6b6ce9;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #6c6cbb;
+        }
+
+        .a1 {
+            text-decoration: none;
+            color: white;
+        }
+
+        img {
+            border-radius: 50px;
+            margin-bottom: 20px;
+            width:5%;
+            height:5%;
+        }
+
+        .icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 40px;
+            margin-top: 20px;
+        }
+
+        .icons a {
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            text-align: center;
+        }
+
+        .icons a:hover {
+            background-color: #ddd;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .text-center {
+            background-color: #0D6EFD;
+            padding: 20px;
+            color: white;
+        }
+
+        /* Media Queries pour la réactivité */
+        @media (max-width: 768px) {
+            input, textarea {
+                width: 90%;
+            }
+
+            button {
+                width: 100%;
+                font-size: 16px;
+            }
+
+            .icons {
+                gap: 10px;
+                font-size: 30px;
+            }
+
+            .icons a {
+                font-size: 25px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            input, textarea {
+                width: 100%;
+            }
+
+            img {
+               
+                width:10%;
+                height:10%;
+            }
+
+            button {
+                font-size: 14px;
+            }
+
+            .icons {
+                gap: 5px;
+                font-size: 25px;
+            }
+
+            .icons a {
+                font-size: 20px;
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    
+
+    <img src="{%static 'images/NEXIIA.png'%}" alt="" id="img">
+
+    <center>
+<!-- envoi d'email avec formspree -->
+       <form action="https://formspree.io/f/mrbpzlpd" method="post">
+
+        <div>
+
+            
+
+            <p> Une question ? Une suggestion? <br>
+                Nous sommes à votre écoute !  Contactez-nous et
+                nous vous répondrons dans les plus brefs délais.</p>
+
+                {%csrf_token%}
+
+           <label for="">Email</label> <br>
+           <input type="email" name="email"  required><br><br><br>
+
+           <label for="">Message</label> <br>
+           <textarea name="message" id=""  required></textarea>
+        </div>
+
+        <button type="submit">Envoyer</button>
+   <button type="button"><a href="{% url 'acceuil'%}" class="a1">Retour</a></button>
+
+</form>
+
+</center>
+
+<footer>
+       
+   
+    <div class="text-center mt-4 ">
+        <p class="p"><strong> Suivez nous sur les réseaux sociaux </strong></p>
+    
+        <div class="icons">
+    <a href="https://web.facebook.com/profile.php?id=61575544289741" class="btn btn-secondary" target="_blank"><i class="fa-brands fa-facebook" aria-hidden="true"></i> </a> 
+
+
+    <a href="https://wa.me/+22665868948" class="btn btn-success" target="_blank"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> </a>
+
+
+    <a href="http://www.youtube.com/@NexIA226" class="btn btn-danger" target="_blank">
+    <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+ </a>
+    
+    </div>
+    
+    </div>
+
+</footer>
+
+
+
+</body>
+</html>

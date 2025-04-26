@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    {%load static%}
+
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{%static 'css/index.css' %}">
+
+  <!-- pour les icones --> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+
+<!-- <link rel="manifest" href="{% static 'manifest.json' %}">
+<meta name="theme-color" content="#0d6efd"> -->
+
+    <title>NexIA</title>
+    
+</head>
+<body>
+ 
+     
+<center>
+    <img src="{% static "images/NEXIIA.png" %}" alt=""  id="img"> 
+</center>
+
+
+<center>
+    <div class="chatbox">
+        <div class="questions-reponses">
+            <div class="reponses">
+                <p class="p4">BONJOUR, QUE PUIS-JE FAIRE POUR VOUS ?</p>
+            </div>
+
+            
+
+            <div class="mesreponses">
+
+                <div class="test">
+
+                    <!-- discussions affichés au debut et en temps réel-->
+                    <div class="div-quest-resp">
+
+                    {%if disc_initial %}
+
+                  {%for disc in disc_initial%}
+
+                    <div class="bubble-blue">
+                    <i class="fas fa-user robot-icon" style="color:black; font-size:25px"></i>  <div class="p2-quest" id="quest{{forloop.counter}}">{{disc.questions|safe}}</div> 
+                </div><br>
+
+                   
+                <div class="bubble-blue">
+                    <i class="fas fa-robot robot-icon" style="color: black; font-size:25px"></i> <div class="p1" id="resp">{{disc.reponses|safe}}</div>
+                </div><br>
+
+
+                    <!-- {% if disc.image %} 
+                    {{disc.image}} -->
+                    <!-- <img src="{% static 'images/generated_image_5232fed400fa438ba974918a49898c84.png' %}" alt="">  -->
+                     <!-- {{disc.image}} -->
+      
+                     <!-- {%endif%} -->
+
+                    <br> <br> 
+
+                 
+
+                    {%endfor%}
+       
+                    {%endif%}
+                    
+
+                    
+                    <!-- formulaire de pagination -->
+                     <form action="" class="form-pagination">
+                        {%csrf_token%}
+                        <input type="hidden" name="input-pagin" value="1" class="input-pagin">
+
+                     </form>
+
+
+                </div>
+
+
+                <div id="loading" style="display:none; text-align: left;">
+                    <i class="fas fa-spinner fa-spin fa-2x" style="color:black"></i> <!-- Icône animée -->
+                </div>
+
+                   
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- envoi de questions -->
+        <form id="discussion-form" class="discussion-form">
+
+
+           
+
+        <div class="champ-texte">
+
+            
+                {%csrf_token%} 
+                
+            <input type="text" id="text" placeholder=""  name="questions"  required >
+
+           <!-- formulaire d'image -->
+           
+            <!-- <input type="checkbox" name="case_image" class="checkbox" id="case_image">
+            <i class="fa-solid fa-images" class="checkbox"></i> -->
+            <!-- <input type="file" name="file" id="file" onchange="charge_fichiers()"> -->
+
+       
+
+            <div class="bouton-quest">
+
+            <button type="submit" id="button"><i class="fas fa-paper-plane"></i></button>
+
+           
+             <button type="button"  class="button2" ><i class="fas fa-microphone" ></i></button>
+            </div>
+            
+            
+        </div>
+    </form>
+
+
+    
+
+    </div>
+
+
+</center>
+
+
+    <div class="barre-reponse">
+       
+        
+
+        <!-- creation de nouvelle discussion -->
+        <form id="new_discussions" >
+            {%csrf_token%}
+            <input type="hidden" name="new_discussions" >
+             <input type="submit" value="Nouvelle Discussion" class="titre-button" >
+            
+            </form> 
+           
+
+            
+
+            <!-- affichage des titres des conversations -->
+            <div class="ajout-titre" id="liste-conversations">
+             <!-- titre de conversation -->
+             {% if conver_initial %}
+
+             {%for conver in conver_initial%}
+
+             <form class="form-titre" id="convo-{{conver.id}}">
+             <!-- {%csrf_token%} -->
+            
+             
+             <input type="hidden" name="conver_id" value="{{ conver.id }}" >
+
+             
+                <button type="submit" name="action"  value="afficher" class="p-conver">{{ conver.titre }}</button>
+                <button type="submit" name="action" value="supprimer" class="i-delete" ><i class="fa-solid fa-trash"></i></button>
+             
+            </form>
+
+            {% endfor %}
+
+             {% else %}
+             
+             {%endif%}
+            <br>
+            
+
+
+             <!-- form de pagination des titres de conversation -->
+            
+
+
+            </div>
+
+
+            <!-- form de pagination des discussions de conversation -->
+            <form action="" class="form-pagin-conver">
+                {%csrf_token%}
+                <input type="hidden" name="input-pagin-conver" value="1" class="input-pagin-conver">
+
+             </form>
+
+             <!-- form apres suppression -->
+              <form action="" class="form-apres-suppression">
+                {%csrf_token%}
+                <input type="hidden" name="input-apres-suppression" value="1" class="input-apres-suppression">
+              </form>
+
+
+              <form action="" class="form-input-titre">
+                {%csrf_token%}
+                <input type="hidden" name="input-titre" value="1" class="input-titre">
+                
+             </form>
+      
+
+    </div>
+
+
+    <div class="barreprofil">
+        
+
+        <p  ><a href="{%url 'info'%}" class="a p3">Compte</a></p>
+       
+        <p ><a href="{% url 'contact'%}" class="a p3">Nous contacter</a></p>
+        <p  ><a href="{%url 'deconnexion' %}" class="a p3">Se deconnecter</a></p>
+    </div>
+
+    <!-- bouton de menus -->
+    <button id="btn-nav" onclick="apparaitnav()"><i class="fa-solid fa-message" ></i></button>
+    <button id="btn-profil" onclick="apparaitcompte()"><i class="fa-solid fa-user"></i></button>
+
+ <center><p> <b>NexIA , @Copyright tous droits reservés 2025 </b></p> </center> 
+
+
+
+
+     <!-- soumission d'audio -->
+    <div class="zoneaudio">
+
+        <center>
+        <div id="icone-audio">
+             
+            <i class="fas fa-microphone" id="i1" class="icone-audio"></i>
+        </div> <br>
+
+       
+        <p id="etat-audio">En attente... Appuyer sur le bouton  pour commencer</p> <!-- etat actuel -->
+
+    
+
+        <div id="bouton-micro">
+
+          <button type="button" id="i2" class="i9" onclick="parler()">  <i class="fas fa-check"></i>  <!-- soumission d'audio-->
+           
+          </button>
+
+
+           <button type="button" class="i10" id="i2"> <i class="fas fa-times"   ></i>
+       
+           </button>
+        </center>
+        
+
+        </div>
+
+        
+
+        <!-- parler -->
+        <form class="form-parler" method="post">
+            {%csrf_token%}
+            <input type="hidden" name="questions_parler"  id="hidden"  class="questions_parler"> <br>
+        </form>
+
+    </div>
+
+    <input type="hidden" name="crsfmiddlewaretoken" value="{{csrf_token}}">
+
+   
+
+   
+
+    
+<script>
+    if (window.history.replaceState) {
+        window.history.replaceState(null, null, window.location.href);
+    }
+</script>
+
+<!-- <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register("{% static 'serviceworker.js' %}")
+      .then(function(registration) {
+        console.log("Service Worker enregistré avec succès");
+      })
+      .catch(function(error) {
+        console.log("Échec de l'enregistrement du Service Worker", error);
+      });
+    }
+  </script> -->
+
+  
+
+    <script src="{%static 'js/index.js' %}"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>    <!--  module typejds pour afficher dynamiquement les reponses -->
+
+   
+<script>
+
+
+    
+//envoi des données a django
+
+$(document).ready(function () {
+
+   /* var form_pagination=document.querySelector(".form-pagination")
+    var  activeform=form_pagination */
+
+
+   const buttton_messages=document.querySelector("#button") 
+   const button_audio=document.querySelector(".button2")
+
+   //scroll automatique en bas a chaque ajout d'elements
+   function scrollToBottomJQuery() {
+   
+
+    $(".questions-reponses").animate({ scrollTop: $(".questions-reponses")[0].scrollHeight }, 200);
+    // Après un petit délai, on laisse l'utilisateur reprendre le contrôle du scroll
+    
+    
+   
+}
+
+function scrollToTop() {
+    $(".barre-reponse").animate({ scrollTop:0 }, 200);
+   
+}
+
+   scrollToBottomJQuery()
+   suppression()
+
+   
+
+
+    //envoi de questions ecrits ou  questions vocales avec ajaax
+    $(document).on("submit",".discussion-form",function (event) {
+        event.preventDefault(); // Empêcher le rechargement
+
+        buttton_messages.disabled=true
+        button_audio.disabled=true
+        buttton_messages.style.backgroundColor="#dde6dd";
+        button_audio.style.backgroundColor="#dde6dd";
+
+        //animation de requette
+        $("#loading").show()
+        scrollToBottomJQuery()
+
+
+        //si le message est trop long
+        if($("#text").val().length > 3000  ){
+            alert("Veuillez entrer un message plus court")
+            $("#loading").hide()
+            buttton_messages.disabled=false
+            button_audio.disabled=false
+            buttton_messages.style.backgroundColor="#6b6ce9";
+            button_audio.style.backgroundColor="#6b6ce9";
+            return false
+        }
+
+
+        var $form=$(this)
+        //console.log("form de discussion",$form[0])
+        var formData = new FormData(this);
+        /*var caseImage = document.getElementById("case_image").checked; */
+        formData.append("csrfmiddlewaretoken", $("input[name=csrfmiddlewaretoken]").val());
+        
+        /*formData.append("case_image", caseImage); */
+
+
+        $.ajax({
+            type: "POST",
+            url: "{% url 'acceuil' %}", // Assure-toi que cette URL correspond à ta vue Django
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+
+                //cacher l'animation
+                $("#loading").hide()
+               
+
+                //console.log(response)
+                // Ajouter la nouvelle réponse dans la zone des discussions
+                var p_conv=document.querySelector(".p-conver:last-of-type")
+                //console.log(response.titre_a_jour)
+                
+
+                if(response.questions){
+
+                    $(".div-quest-resp").append(`
+                    <div class="bubble-blue">
+                      <i class="fas fa-user robot-icon" style="color:black; font-size:25px"></i> 
+                       <div class="p2-quest">  ${response.questions}</p> 
+                      <br>
+                    </div>
+                </div>
+                    
+                <br>`);
+
+                }
+
+   let index=0;
+
+                if(response.reponses){
+                   // console.log(response.reponses);
+
+
+                    var container=$(`<div class="bubble-blue">
+                            
+                        <i class="fas fa-robot robot-icon" style="color: black; font-size:25px"></i>
+                        <br>
+                            <div class="p1"> </div>
+     
+                            </div><br>`)
+
+
+                    $(".div-quest-resp").append(container);
+
+
+                    const ajout_reponse=document.createElement("span") 
+                    container.find(".p1").append(ajout_reponse) //affichage
+                   
+                        
+                    //affichage dynamique
+                    new Typed(ajout_reponse,{
+                        strings:[response.reponses],
+                        typeSpeed:10,
+                        showCursor:false,
+                        onStringTyped:function(self){
+                            scrollToBottomJQuery()
+
+                        },
+                        onComplete:function(self){
+
+                        }
+
+                    })
+
+
+                    
+                }
+
+
+
+               /* if(response.image_url){
+                    $(".div-quest-resp").append(`<img src="${response.image_url}" alt="" > <br> <br>  `)
+                } */
+
+
+                //scroll automatique
+                scrollToBottomJQuery()
+
+                //si le titre de la nouvelle discussion est mis ajour
+                const activeformtitre=$(`#convo-${response.conver_active.id}`)
+                activeformtitre.detach().prependTo('.ajout-titre')
+                
+                //remonter
+                scrollToTop()
+
+                if(response.titre_a_jour){
+                    
+
+                    if(activeformtitre.length>0){
+                        
+                        activeformtitre.find('.p-conver').text(response.titre_a_jour)
+                    }
+
+                } 
+
+                $("#text").val(""); // Vider l'input après envoi
+                
+                buttton_messages.disabled=false
+                button_audio.disabled=false
+                buttton_messages.style.backgroundColor="#6b6ce9";
+                button_audio.style.backgroundColor="#6b6ce9";
+
+
+                //supprimer la barre response
+            var p_conver=document.querySelectorAll(".p-conver")
+            //clic sur chaque titre
+            p_conver.forEach(function(conv){
+                conv.addEventListener("click",()=>{
+
+                        p_conver.forEach(elements=>elements.style.backgroundColor="")
+                        conv.style.backgroundColor="#6b6ce9"
+                        barrereponse.classList.remove("active");
+                    
+                }) 
+                })
+
+
+
+            },
+            error: function () {
+                alert("Une erreur est survenue, veuillez réessayer.");
+                $("#loading").hide()
+                buttton_messages.disabled=false
+                button_audio.disabled=false
+                buttton_messages.style.backgroundColor="#6b6ce9";
+                button_audio.style.backgroundColor="#6b6ce9";
+            }
+
+            
+        });
+    });
+
+
+    //nouvelle discussions
+    $(document).on("submit","#new_discussions",function(event){
+        event.preventDefault();//empeche le rechargement
+
+        
+
+        const $form =$(this)
+        //console.log($form)
+        var formdata=new FormData(this) //recupere le contenu du formulaire
+        formdata.append("csrfmiddlewaretoken", $("input[name=csrfmiddlewaretoken]").val()); //recupere le contenu du formulaire
+
+        //invoquer ajax
+        $.ajax({
+            type:"POST",
+            url:"{%url 'acceuil'%}",
+            data:formdata,
+            processData:false,
+            contentType:false,
+
+
+            success: function(response) {
+
+                $("#loading").hide()
+                $("#text").val("")
+                var p_conver=document.querySelectorAll(".p-conver")
+                //console.log(response);
+                p_conver.forEach(elements=>elements.style.backgroundColor="")
+                $(".ajout-titre").prepend(`
+                
+         <form class="form-titre" id="convo-${response.conver_id}">
+      <input type="hidden" name="csrfmiddlewaretoken" value="${$("input[name='csrfmiddlewaretoken']").val()}"> 
+      <input type="hidden" name="conver_id" value="${response.conver_id}" >
+     
+        <button type="submit" name="action"  value="afficher" class="p-conver" style="background-color:#6b6ce9">${response.titre}</button>
+        <button type="submit" name="action" value="supprimer" class="i-delete"><i class="fa-solid fa-trash"></i></button>
+        </form>`)
+
+        $(".div-quest-resp").html("")//vider la div(questions reponses)
+                
+suppression()
+clickform()
+       
+
+            },
+            error: function() {
+                console.log("Erreur lors de la création de la discussion.");
+            }
+
+        })
+
+
+    })
+
+
+
+   // clickform()
+    //affichage de discussion en fonction du titre de la discussion
+
+    $(document).off("submit",".form-titre").on("submit",".form-titre",function(event){
+        // Réinitialiser l'état de pagination
+       /* pag_numero = 1;
+        stopScroll = false;
+        
+        // Mettre à jour le formulaire actif
+        activeform = form_pagination_conver; */
+
+
+        event.preventDefault(); //empeche le rechargement
+
+        const $form = this;
+        //console.log("form-titre envoyé",$form)
+        const clickedButton = document.activeElement; // le bouton sur lequel on a cliqué
+        //console.log("bouton cliqué",clickedButton)
+        var questions_reponses=document.querySelector(".questions-reponses")
+        
+        //supprimer la barre response
+      
+       const barrereponse = document.querySelector(".barre-reponse");
+       //clic sur chaque titre
+       p_conver.forEach(function(conv){
+          conv.addEventListener("click",()=>{
+
+                  p_conver.forEach(elements=>elements.style.backgroundColor="")
+                  conv.style.backgroundColor="#6b6ce9"
+                  barrereponse.classList.remove("active");
+            
+          }) 
+         })
+
+
+        var formdata=new FormData($form)
+       /* for (let pair of formdata.entries()) {
+            console.log(pair[0], pair[1]); // Affiche nom du champ et sa valeur
+        } */
+
+       // console.log(...formdata.entries());
+
+        
+        formdata.append("csrfmiddlewaretoken", $("input[name=csrfmiddlewaretoken]").val()); //ajouter le crsf_token
+        formdata.append("conver_id", $(this).find("input[name='conver_id']").val()); // Récupérer l'id de la conversation
+
+        //ajouter le champ action
+        if(clickedButton && clickedButton.name==="action"){
+            formdata.append("action",clickedButton.value)
+        }
+
+        
+
+        
+        $.ajax({
+            type:"POST",
+            url:"{% url 'acceuil' %}",
+            data:formdata,
+            processData:false,
+            contentType:false,
+            success:function(response){
+                
+                $(".div-quest-resp").html(""); //effacer le formulaire
+
+                if(formdata.get("action")==="afficher"){
+                    //console.log("requette reussi,ok")
+                    
+                //si la reponse existe
+                if(response.dicussions_a_afficher){
+                    
+                    
+
+                    response.dicussions_a_afficher.forEach(function(discussion){ //pour chaque discussion
+                        
+                        $(".div-quest-resp").append(`
+                        <div class="bubble-blue">
+                            <i class="fas fa-user robot-icon" style="color:black; font-size:25px"></i> <div class="p2-quest">  ${discussion.questions}</div> 
+                        </div><br>
+
+
+                         <div class="bubble-blue">
+                <i class="fas fa-robot robot-icon" style="color:black; font-size:25px"></i>  
+                <div class="p1">  ${discussion.reponses} </div > 
+                </div>
+                         <br> 
+
+                <br> <br><br> `)
+                //${disc_affichage.image ? `<img src="${disc_affichage.image}" alt="Image de discussion">`:``}
+
+                            
+                //scroll
+                scrollToBottomJQuery( )
+                    })
+           
+
+                }
+
+            }
+
+            
+
+                //suppression de la conversation de la page
+
+                else if(formdata.get("action")==="supprimer"){
+                       $form.remove() //suppression
+                       $(".div-quest-resp").html("");
+
+                      clickform
+                       var p_conver_first=document.querySelector(".p-conver:first-of-type")
+                     //console.log(p_conver_first)
+                      p_conver_first.style.backgroundColor="#6b6ce9"
+                      barrereponse.classList.remove("active");
+
+                       if(response.dicussions_a_afficher){
+                         response.dicussions_a_afficher.forEach(function(discussion){ //pour chaque discussion
+                        
+                        $(".div-quest-resp").append(`
+                         <div class="bubble-blue">
+                            <i class="fas fa-user robot-icon" style="color:black; font-size:25px"></i> <div class="p2-quest">  ${discussion.questions}</div>
+                         </div> <br>
+
+
+                          <div class="bubble-blue">
+                <i class="fas fa-robot robot-icon" style="color:black; font-size:25px"></i> 
+                 <div class="p1">   ${discussion.reponses} </div>
+                          </div> <br> 
+
+                 
+                <br> <br><br> `)
+         
+
+                //${disc_affichage.image ? `<img src="${disc_affichage.image}" alt="Image de discussion">`:``}
+
+                //scroll
+                scrollToBottomJQuery( )
+                //clickform()
+                
+                       })
+            }
+
+            //console.log("hi",form_pagination,activeform)
+            }
+
+        }
+            ,
+            error:function(error){
+
+                console.log("erreur",error)
+            }
+
+
+        })
+
+    })
+
+
+    
+    })
+
+    var url_utilise="{% url 'acceuil' %}"
+    
+    
+</script>
+
+
+
+</body>
+</html>
+
+
+
+
+

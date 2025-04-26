@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+   {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   <link rel="stylesheet" href="{% static 'css/connexion.css' %}">
+    <title>Connexion</title>
+   
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <center>
+    <img src="{%static 'images/NEXIIA.png'%}" alt=""  id="img">
+
+<h1>Connexion</h1>
+
+    <form method="POST" action="{% url 'connexion' %}">
+        {%csrf_token%}
+        {%for message in messages%}
+
+        {% if message.tags == 'success' %}
+        <h3 style="color:green">{{ message }}</h3 >
+    
+        {%else%}
+        <h3 style="color:red">{{ message }}</h3 >
+    
+        {%endif%}
+    
+        {%endfor%}
+        
+    <div class="connexion"> 
+
+
+<label for="username">Nom d'utilisateur</label> <br><input type="text" name="username" placeholder="Entrer votre nom d'utilisateur" required ><br>
+<label for="password">Mot de Passe</label><br><input type="password" name="password"  placeholder="Entrer votre mot de passe" required><br>
+
+
+
+<label for="captcha_image">Enter le texte ci-dessous</label> <br> <br>
+<img src="{% url 'captcha_image'%}" alt="Captcha" class="captcha_image"><br>
+
+<input id="captcha_image" type="text" name="captcha_image" placeholder="Entrer le texte de l'image" required><br>
+
+
+
+
+
+<a href="{%url 'verifier_OTP' %}">Mot de passe oublié</a> <br>
+
+
+
+
+<button type="submit">Se connecter</button> <br>
+
+ Pas encore de compte ? <button type="button"> <a href="{%url 'inscription' %}" class="ainscrit">S'inscrire</a> </button>
+
+    </div>
+
+</form>
+
+</center>
+
+</body>
+</html>
