@@ -41,7 +41,7 @@ from decouple import config
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-c!=s4)))^!qid-16cb(e5w9&#f6(!=9=a7k92i0=8+hf7ea4eu'
+SECRET_KEY = os.gentenv("SECRET_KEY")
 
 
 ALLOWED_HOSTS = ['.onrender.com','localhost'] #url du site en ligne
@@ -121,16 +121,7 @@ WSGI_APPLICATION = 'IA1.wsgi.application'
 #     }
 # }
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': os.getenv("nom"),
-#         'USER':os.getenv("user"),#nom d'utilisateur
-#         'PASSWORD':os.getenv("PASSWORD"), #mot de passe
-#         'HOST':os.getenv("HOST"), #l'adresse :en local ou en serveur
-#         'PORT':os.getenv("PORT"),  #port par defaut de postgresql
-#     }
-# }
+
 
 
 DATABASES = {

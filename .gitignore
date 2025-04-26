@@ -1,0 +1,23 @@
+# Ignore Python stuff
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore Django database
+db.sqlite3
+
+# Ignore environment variables
+.env
+api.env
+
+# Ignore collected static files only (not your own static files)
+staticfiles/
+media/
+
+# Ignore Node.js stuff
+node_modules/
+package-lock.json
+
+# Ignore logs
+*.log
