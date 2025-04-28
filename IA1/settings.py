@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import os
 
@@ -52,7 +51,8 @@ ALLOWED_HOSTS = ['dev-nexia-qg4y.onrender.com', 'localhost', '127.0.0.1'] #url d
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # Détection automatique du niveau de sécurité en production
-DEBUG = True
+DEBUG = False
+
 
 
 
@@ -86,6 +86,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+     'whitenoise.middleware.WhiteNoiseMiddleware', #pour les fichiers statiques
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -179,3 +180,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 SITE_ID=1
 LOGIN_URL='connexion'
+
+# Configuration pour WhiteNoise
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
