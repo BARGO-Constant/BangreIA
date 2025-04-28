@@ -52,7 +52,7 @@ ALLOWED_HOSTS = ['dev-nexia-qg4y.onrender.com', 'localhost', '127.0.0.1'] #url d
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # Détection automatique du niveau de sécurité en production
-DEBUG = False
+DEBUG = True
 
 
 
