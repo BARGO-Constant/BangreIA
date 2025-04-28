@@ -20,7 +20,7 @@ from discussions.views import home,inscription,connexion,acceuil,deconnexion,inf
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('home',home,name='home'),
+    path('',home,name='home'),
     path('inscription',inscription,name='inscription'),
     path('connexion',connexion,name='connexion'),
     path('acceuil',acceuil,name='acceuil'),
