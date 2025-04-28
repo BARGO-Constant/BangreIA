@@ -47,7 +47,8 @@ import dj_database_url
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 
-ALLOWED_HOSTS = ['.onrender.com','localhost'] #url du site en ligne
+ALLOWED_HOSTS = ['dev-nexia-qg4y.onrender.com', 'localhost', '127.0.0.1'] #url du site en ligne
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # Détection automatique du niveau de sécurité en production
