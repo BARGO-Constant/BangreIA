@@ -69,10 +69,20 @@ img{
     text-decoration: none;
 }
 
+@font-face {
+    font-family: 'DejaVu Sans';
+    src: url('/static/DejaVuSans-Oblique.ttf') format('truetype');
+}
+
+
+
 .captcha_image{
+    font-family: 'DejaVu Sans', sans-serif;
     width: 7%;
     height: 7%;
+
 }
+
 
 
 @media (max-width:768px) {

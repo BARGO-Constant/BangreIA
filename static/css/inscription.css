@@ -61,6 +61,19 @@ img{
     border-radius: 50px;
 }
 
+
+.captcha_image {
+    
+    font-family: 'DejaVu Sans', sans-serif;
+}
+
+@font-face {
+    font-family: 'DejaVu Sans';
+    src: url('/static/DejaVuSans-Oblique.ttf') format('truetype');
+}
+
+
+
 /*responsive*/
 @media(max-width:600px){
 
