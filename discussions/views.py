@@ -109,8 +109,8 @@ def captcha_image(request):
             img.putpixel((x,y),(r,g,b))
             
             
-    
-    font =ImageFont.truetype("arial.ttf",26) #font du texte avec une taille de 36
+    font_path=os.path.join(settings.BASE_DIR,'DejaVuSans-Oblique.ttf')
+    font =ImageFont.truetype(font_path,26) #font du texte avec une taille de 36
     
     d=ImageDraw.Draw(img) #dessiner
     d.text((10,10),texte,font=font,fill=(20, 20, 20)) #fill= couleur du texte
