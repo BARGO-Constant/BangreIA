@@ -18,6 +18,13 @@ from django.contrib import admin
 from django.urls import path
 from discussions.views import home,inscription,connexion,acceuil,deconnexion,info,modifierinfo,activate,contact,verifier_OTP,mot_de_passe_oublie,recevoir_OTP,captcha_image
 
+
+#verification et ajout a google console
+from django.views.generic import TemplateView
+
+
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',home,name='home'),
@@ -33,7 +40,8 @@ urlpatterns = [
     path('verifier_OTP',verifier_OTP,name='verifier_OTP'),
     path('mot_de_passe_oublie',mot_de_passe_oublie,name='mot_de_passe_oublie'),
     path('recevoir_OTP',recevoir_OTP,name='recevoir_OTP'),
-    path('captcha_image',captcha_image,name='captcha_image')
+    path('captcha_image',captcha_image,name='captcha_image'),
+    path('google26f4c70f56fe391b.html',TemplateView.as_view(template_name="google26f4c70f56fe391b.html"),content_type='text/html')
     
     
     ]
