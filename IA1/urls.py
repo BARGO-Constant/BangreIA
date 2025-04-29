@@ -41,7 +41,6 @@ urlpatterns = [
     path('mot_de_passe_oublie',mot_de_passe_oublie,name='mot_de_passe_oublie'),
     path('recevoir_OTP',recevoir_OTP,name='recevoir_OTP'),
     path('captcha_image',captcha_image,name='captcha_image'),
-    path('google26f4c70f56fe391b.html',TemplateView.as_view(template_name="google26f4c70f56fe391b.html"),content_type='text/html')
-    
+    path('google26f4c70f56fe391b.html',TemplateView.as_view(template_name="google26f4c70f56fe391b.html"))
     
     ]
