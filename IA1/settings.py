@@ -81,8 +81,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps', #referencement pour google
     'discussions'#app discussions
-]
+] 
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
