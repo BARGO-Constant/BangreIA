@@ -453,7 +453,7 @@ transform: translateX(0);  /*apparait(quitter de -100 à 0 */
     }
 
     .questions-reponses {
-        height: 350px; /* Réduit légèrement la hauteur */
+        height: 25vh; /* Réduit légèrement la hauteur */
         padding: 15px 10px;
         margin-top: 2%;
     }

@@ -103,11 +103,11 @@
         .video-container {
             position: relative;
             width: 100%;
-            height: auto;
+            height: 80vh;
             overflow: hidden;
         }
         
-        video {
+        iframe {
             z-index: -1;
             width: 100%;
             height: auto;
@@ -263,10 +263,13 @@
     </nav>
     
     <div class="video-container">
-        <video autoplay muted loop>
-            <source src="https://youtu.be/yYYCu9fD7Tk" type="video/mp4">
-            Votre navigateur ne supporte pas la vidéo.
-        </video>
+       
+           
+        <iframe src="https://www.youtube.com/embed/yYYCu9fD7Tk?autoplay=1&mute=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+
+        </iframe>
+        
+
         <div class="overlay">
             <h1>Découvrez <strong>NexIA</strong></h1>
             <p>
