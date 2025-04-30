@@ -25,7 +25,7 @@ from django.views.generic import TemplateView
 #google
 from django.contrib import sitemaps
 from django.contrib.sitemaps.views import sitemap
-from .sitemaps import StaticViewsSitemap
+from ..sitemaps import StaticViewsSitemap #remonter pour chercher le fichier a l'aide de ..
 
 sitemaps_dict={
     'static':StaticViewsSitemap
